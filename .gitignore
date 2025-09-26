@@ -1,0 +1,17 @@
+# Godot-specific
+.import/
+.godot/
+*.translation
+*.import
+*.uid
+
+# Exported builds
+export/
+*.exe
+*.apk
+*.pck
+*.zip
+
+# OS-specific
+.DS_Store
+Thumbs.db

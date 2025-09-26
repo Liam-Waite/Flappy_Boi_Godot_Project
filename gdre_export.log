@@ -1,0 +1,35 @@
+GDRE Tools v2.0.0-beta.5
+Windows 10.0.19045, Radeon RX 580 Series, opengl3
+Opening file: ~/\OneDrive\Flappy Boi.apk
+Loaded 26 imported files
+Detected Engine Version: 4.4.0.stable
+Detected Bytecode Revision: 4.3.0-stable (77af6ca)
+Extracted 57 files, no errors detected!
+Saved project config.
+
+
+********************************EXPORT REPORT********************************
+
+Totals:                                 
+Decompiled scripts:                     4
+Failed scripts:                         0
+Imported resources for export session:  26
+Successfully converted:                 26
+Lossy:                                  5
+Rewrote metadata:                       19
+Non-importable conversions:             0
+Not converted:                          0
+Failed conversions:                     0
+-------------
+
+
+
+------------------------------------------------------------------------------------
+
+Use Godot editor version 4.4.0.stable to edit the project.
+Note: the project may be using a custom version of Godot. Detection for this has not been implemented yet.
+If you find that you have many non-import errors upon opening the project 
+(i.e. scripts or shaders have many errors), use the original game's binary as the export template.
+
+*******************************************************************************
+

@@ -1,0 +1,172 @@
+[gd_scene load_steps=14 format=4 uid="uid://bda11j35rg77q"]
+
+[ext_resource type="Script" uid="uid://r0h63v18nwak" path="res://Scripts/main_game.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://b17u4oyywsu7r" path="res://Assets/assets/bg 2.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://q3aokropg2a" path="res://Assets/assets/Ground 2.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bsovm1w52adrg" path="res://Assets/assets/Top Tree.png" id="4"]
+[ext_resource type="PackedScene" uid="uid://de1npw6u7je6r" path="res://Scenes/player.tscn" id="5"]
+[ext_resource type="AudioStream" uid="uid://dvscbq5rdybx4" path="res://Assets/assets/Jungle Trip - Quincas Moreira.mp3" id="6"]
+[ext_resource type="AudioStream" uid="uid://c7dn3xogep21n" path="res://Assets/assets/coin.wav" id="7"]
+[ext_resource type="AudioStream" uid="uid://brr83otxocjib" path="res://Assets/assets/Ozzy Whistle Start.wav" id="8"]
+[ext_resource type="AudioStream" uid="uid://48b6annh8s68" path="res://Assets/assets/Ozzy Song Full.wav" id="9"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jj0a2"]
+distance = 743.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_jj0a2"]
+font_size = 64
+font_color = Color(1, 1, 0, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_1glxj"]
+font_size = 64
+font_color = Color(1, 1, 0, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gajit"]
+font_size = 32
+font_color = Color(1, 1, 0, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1")
+
+[node name="background" type="Parallax2D" parent="."]
+scale = Vector2(1.87708, 1)
+scroll_scale = Vector2(0.2, 0.2)
+repeat_size = Vector2(510, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="background"]
+position = Vector2(255.45, 404.8)
+scale = Vector2(0.249463, 0.395313)
+texture = ExtResource("2")
+
+[node name="Pipe container" type="Node2D" parent="."]
+
+[node name="Ground" type="Parallax2D" parent="."]
+scale = Vector2(1.87708, 1)
+repeat_size = Vector2(510, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground"]
+position = Vector2(261.576, 752)
+scale = Vector2(0.293164, 0.395313)
+texture = ExtResource("3")
+
+[node name="Top" type="Parallax2D" parent="."]
+scale = Vector2(1.87708, 1)
+repeat_size = Vector2(510, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Top"]
+position = Vector2(255.65, 213.6)
+scale = Vector2(0.249788, 0.208398)
+texture = ExtResource("4")
+
+[node name="player" parent="." instance=ExtResource("5")]
+position = Vector2(70, 205)
+
+[node name="Camera2D" type="Camera2D" parent="player"]
+position = Vector2(-78, -422)
+offset = Vector2(240, 400)
+limit_top = -400
+limit_bottom = 400
+
+[node name="Boundary Bottom" type="StaticBody2D" parent="."]
+position = Vector2(-2, 754)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundary Bottom"]
+position = Vector2(0, 741)
+shape = SubResource("WorldBoundaryShape2D_jj0a2")
+
+[node name="Boundary Top" type="StaticBody2D" parent="."]
+position = Vector2(-1, 42)
+rotation = 3.14159
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundary Top"]
+position = Vector2(0, 741)
+shape = SubResource("WorldBoundaryShape2D_jj0a2")
+
+[node name="pipe timer" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="score label" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -17.0
+offset_right = 12.0
+offset_bottom = 37.0
+grow_horizontal = 2
+text = "0"
+label_settings = SubResource("LabelSettings_jj0a2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="start label" type="Label" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "PRESS
+TO 
+PLAY"
+label_settings = SubResource("LabelSettings_1glxj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="blackout" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0117647, 0.0117647, 0.0117647, 0)
+metadata/_edit_lock_ = true
+
+[node name="high score label" type="Label" parent="CanvasLayer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "HIGH SCORE
+0"
+label_settings = SubResource("LabelSettings_gajit")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="game  over timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6")
+
+[node name="score point sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7")
+
+[node name="25 points whistle" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8")
+
+[node name="100 points" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9")
+
+[connection signal="died" from="player" to="." method="_on_player_died"]
+[connection signal="timeout" from="pipe timer" to="." method="_on_pipe_timer_timeout"]
+[connection signal="timeout" from="game  over timer" to="." method="_on_game__over_timer_timeout"]
